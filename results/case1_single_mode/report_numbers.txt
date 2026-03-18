@@ -1,0 +1,44 @@
+Wave PINN run summary
+====================
+
+Case: case1_single_mode
+Device: cpu
+Domain: x in [0.0, 1.0], t in [0.0, 1.0]
+Wave speed v: 1.0
+FDM nx: 101
+FDM nt: 113
+dx: 0.010000
+dt: 0.008929
+CFL number: 0.892857
+
+PINN setup
+----------
+Hidden layers: 4
+Width: 64
+Adam epochs: 3000
+Adam learning rate: 0.001
+Collocation points per epoch: 1500
+Boundary points per epoch: 200
+Initial points per epoch: 200
+Sparse data points: 0
+
+Loss weights
+------------
+w_pde  = 1.0
+w_bc   = 10.0
+w_ic_u = 10.0
+w_ic_ut= 1.0
+w_data = 0.0
+
+Results
+-------
+Relative L2 error (FDM vs exact): 1.380873e-05
+Maximum absolute error (FDM vs exact): 1.517674e-05
+Mean absolute error (FDM vs exact): 5.210033e-06
+Relative L2 error (PINN vs exact): 1.081368e-02
+Maximum absolute error (PINN vs exact): 1.309089e-02
+Mean absolute error (PINN vs exact): 4.504283e-03
+Relative L2 error (PINN vs FDM): 1.081446e-02
+Maximum absolute error (PINN vs FDM): 1.308406e-02
+Mean absolute error (PINN vs FDM): 4.504733e-03
+Final total loss: 1.560660e-03

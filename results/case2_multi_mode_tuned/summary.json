@@ -1,0 +1,68 @@
+{
+  "device": "cpu",
+  "case": "case2_multi_mode_tuned",
+  "config": {
+    "seed": 42,
+    "outdir": "results/case2_multi_mode_tuned",
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "t_min": 0.0,
+    "t_max": 1.0,
+    "v": 1.0,
+    "nx": 101,
+    "cfl_target": 0.9,
+    "hidden_layers": 5,
+    "width": 128,
+    "n_collocation": 3000,
+    "n_boundary": 400,
+    "n_initial": 400,
+    "n_data": 0,
+    "w_pde": 1.0,
+    "w_bc": 10.0,
+    "w_ic_u": 10.0,
+    "w_ic_ut": 1.0,
+    "w_data": 0.0,
+    "use_data_loss": false,
+    "adam_epochs": 5000,
+    "adam_lr": 0.0005,
+    "use_scheduler": true,
+    "grad_clip": 1.0,
+    "log_every": 200,
+    "slice_times": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "fdm": {
+    "dx": 0.01,
+    "dt": 0.008928571428571428,
+    "nt": 113,
+    "cfl": 0.8928571428571428
+  },
+  "training": {
+    "final_total_loss": 0.19243882596492767,
+    "final_pde_loss": 0.0062675392255187035,
+    "final_bc_loss": 0.014129961840808392,
+    "final_ic_u_loss": 0.004278266336768866,
+    "final_ic_ut_loss": 0.0020890121813863516,
+    "final_data_loss": 0.0
+  },
+  "metrics": {
+    "fdm_vs_exact": {
+      "rel_l2": 0.00018007031004281572,
+      "max_abs": 0.0003023426745223379,
+      "mean_abs": 7.065261435397968e-05
+    },
+    "pinn_vs_exact": {
+      "rel_l2": 0.15959731817833636,
+      "max_abs": 0.31239417195320096,
+      "mean_abs": 0.06943395303173955
+    },
+    "pinn_vs_fdm": {
+      "rel_l2": 0.15953970343622706,
+      "max_abs": 0.3123941719532013,
+      "mean_abs": 0.069410494555348
+    }
+  }
+}

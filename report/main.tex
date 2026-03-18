@@ -1,0 +1,55 @@
+% Overleaf-ready latex source
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage[numbers]{natbib}
+
+\title{Physics-Informed Neural Networks for the 1D Wave Equation:\\Comparison with Finite Differences and Robustness Analysis}
+\author{Xinhe Tian}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This project compares a classical finite difference method (FDM) with a pure physics-informed neural network (PINN) on the one-dimensional wave equation, which is extended from homework $9$. The two initial-condition cases studied are: a single-mode case and a more oscillatory multi-mode case. Because exact solutions are available, the experiments allow direct comparison among FDM, PINN and the analytical reference. The baseline results show that FDM remains highly accurate, while the PINN is much more sensitive to case complexity.
+\end{abstract}
+
+\section{Introduction}
+Physics-informed neural networks incorporate differential-equation constraints directly into the training objective and are now a standard tool in scientific machine learning \cite{lu2021deepxde,raissi2019physics}. Their performance can heavily depend on problem structure and optimization details \cite{wang2022when}. The one-dimensional wave equation is a useful benchmark because it has a reliable classical solver and closed-form solutions for simple initial conditions. PINN formulations for wave problems have also been investigated directly in the literature \cite{alkhadhr2023wave}. \\
+This project uses this setting to compare FDM and PINNs on two increasing difficulty cases and to see whether a slight configuration change can improve the harder multi-mode case.
+
+\section{Method}
+Consider
+\begin{equation}
+    u_{tt} = v^2 u_{xx}, \qquad x \in [0,1], \; t \in [0,T], \; v=1,
+\end{equation}
+with homogeneous Dirichlet boundary conditions $u(0,t)=u(1,t)=0$. The initial conditions are
+\begin{align}
+    \text{Case 1:} \; &u(x,0)=\sin(\pi x), \qquad u_t(x,0)=0, \\
+    \text{Case 2:} \; &u(x,0)=\sin(\pi x)+0.5\sin(3\pi x), \qquad u_t(x,0)=0.
+\end{align}
+The FDM baseline is second-order centered. The PINN uses a fully connected neural network trained with PDE residual, boundary-condition, initial-displacement and initial-velocity losses. Evaluation is based on FDM versus exact, PINN versus exact and PINN versus FDM.
+
+\input{metrics_table.tex}
+
+\section{Results}
+The baseline experiments show a clear gap between the two cases. For Case 1, the PINN reaches a relative $L^2$ error of about $1.08\times 10^{-2}$ against the exact solution, while the FDM error is near $10^{-5}$. For baseline Case 2, the PINN relative $L^2$ error rises to about $2.03\times 10^{-1}$, indicating that the multi-mode initial condition is absolutely more challenging. A separate tuned Case 2 configuration reduces the PINN relative $L^2$ error to about $1.60\times 10^{-1}$, which improves the harder case but still does not match the classical baseline.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.48\textwidth]{../results/case1_single_mode/figures/comparison_slices.png}
+    \includegraphics[width=0.48\textwidth]{../results/case2_multi_mode/figures/comparison_slices.png}
+    \caption{Comparison slices for the baseline single-mode and multi-mode experiments. The multi-mode case is visibly more difficult for the PINN.}
+    \label{fig:slices}
+\end{figure}
+
+\section{Discussion and Conclusion}
+In this forward wave problem, the classical FDM is the stronger baseline in both accuracy and efficiency, but the PINN is scientifically interesting because it enforces the physical governing equations directly in the loss function and provides a flexible framework for extensions beyond standard forward solvers. In the present results, increasing the complexity of the initial condition makes the baseline PINN accuracy decrease substantially, while a moderate tuned configuration partially recovers performance on the multi-mode case.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
